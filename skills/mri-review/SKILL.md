@@ -21,6 +21,7 @@ metadata:
 - `references/severity.md`：级别定义
 - `references/finder-contract.md`：finder 规则与输出格式
 - `references/refuter-contract.md`：refuter 规则与输出格式
+- `assets/report.html`：HTML 报告模板（步骤 9 使用）
 
 ## 参数
 
@@ -193,3 +194,10 @@ FINDING [<临时 id>] (from <CODE>)
 - 不写修复方案，不写替代实现。
 - 不展示对抗过程的细节，只保留最后一行统计。
 - 没有任何发现时，只输出头部，结论写"可合并"，并加一句"未发现问题"。
+
+### 9. HTML 报告
+
+1. 读取 `assets/report.html`，**只替换** `<script id="mri-data" type="application/json">` 里的 JSON，模板其余部分原样保留。字段说明见模板内的注释；结论和各级计数由模板自动计算，不要写进 JSON。
+2. JSON 内容与步骤 8 的 markdown 报告完全一致（同样的编号、标题、位置、证据、裁决）。文本中的代码用反引号包裹；任何 `</` 写成 `<\/`。
+3. 写入 `<repo>/.git/mri-review/<YYYYMMDD-HHmm>-<target-slug>.html`。放在 `.git` 下，不会污染工作区，也不会被提交。
+4. 在 markdown 报告末尾附上该文件的绝对路径。
